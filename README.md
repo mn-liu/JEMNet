@@ -1,32 +1,13 @@
 # JEMNet: Joint Evidence Modeling for Video Moment Retrieval
 
-## Introduction
+JEMNet addresses Video Moment Retrieval by explicitly modeling the semantic evidence behind localization. Instead of directly matching holistic query-video representations, JEMNet discovers multiple query-conditioned evidence hypotheses, grounds them to fine-grained temporal supports, and integrates evidence-aware representations for accurate moment localization.
 
-This repository contains the official implementation of **JEMNet** for Video Moment Retrieval (VMR).
+The framework consists of:
+- **CED**: Competitive Evidence Discovery for learning diverse query evidence.
+- **DTEE**: Deformable Temporal Evidence Establishment for temporal grounding.
+- **ECA**: Evidence Cross-Attention for evidence-aware localization.
 
-Video Moment Retrieval aims to localize the temporal segment in a video that corresponds to a natural language query. Existing methods typically perform localization directly from fused query-video representations, where diverse semantic cues are implicitly aggregated. However, complex queries often contain multiple semantic evidences that jointly determine the target moment.
-
-To address this issue, we propose **JEMNet (Joint Evidence Modeling Network)**, a unified framework that explicitly discovers query-conditioned semantic evidences, grounds them onto the video timeline, and leverages the established evidence representations for moment localization.
-
-JEMNet consists of two key components:
-
-- **Competitive Evidence Discovery (CED)**: learns multiple complementary evidence hypotheses from the query through competitive assignment, enabling the model to capture diverse semantic cues beyond holistic query representations.
-
-- **Deformable Temporal Evidence Establishment (DTEE)**: grounds each evidence hypothesis onto the video timeline by discovering fine-grained temporal supports through differentiable soft anchors and adaptive temporal refinement.
-
-The established evidence tokens are further integrated through **Evidence Cross-Attention (ECA)** to enhance temporal representations for final moment prediction.
-
-Our experiments on multiple benchmark datasets demonstrate that explicitly modeling semantic evidence provides more accurate and robust video moment retrieval.
-
-## Baseline
-
-Our implementation is built upon **LD-DETR** as the baseline framework. We retain the original DETR-based moment retrieval architecture and extend it with our proposed evidence modeling modules, including CED, DTEE, and ECA.
-
-We thank the authors of LD-DETR for releasing their code.
-
-
-
-
+JEMNet is implemented upon the LD-DETR framework.
 
 
 ## Codebase
